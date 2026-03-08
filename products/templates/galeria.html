@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+
+{% block title %}Galeria{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Estilos do Indicador de Filtro */
+    .indicador-filtro {
+        text-align: center;
+        margin-bottom: 2.5rem;
+        color: var(--texto-claro, #c0c0c0);
+        font-size: 1.1rem;
+        background-color: var(--fundo-botoes, #111);
+        padding: 15px;
+        border: 1px solid #333;
+        border-radius: 4px;
+    }
+
+    .indicador-filtro strong {
+        color: var(--detalhe-sangue, #8a0303);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-family: 'Cinzel', serif;
+    }
+
+    .btn-limpar {
+        display: inline-block;
+        margin-top: 10px;
+        font-size: 0.85rem;
+        color: #888;
+        text-decoration: none;
+        border: 1px solid #444;
+        padding: 5px 15px;
+        border-radius: 3px;
+        transition: all 0.3s ease;
+        font-family: 'Cinzel', serif;
+        text-transform: uppercase;
+    }
+
+    .btn-limpar:hover {
+        color: #fff;
+        border-color: var(--detalhe-sangue, #8a0303);
+        background-color: rgba(138, 3, 3, 0.2);
+    }
+
+    /* Estilos específicos da Galeria */
+    .cabecalho-galeria {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .cabecalho-galeria h2 {
+        font-size: 2.2rem;
+        color: var(--cor-destaque, #8a0303);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .galeria-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 2rem;
+        padding: 1rem 0;
+    }
+
+    /* Cartão de cada produto/peça */
+    .cartao-peca {
+        background-color: var(--cor-fundo-secundario, #141414);
+        border: 1px solid #333;
+        border-radius: 4px;
+        overflow: hidden;
+        transition: transform 0.3s ease, border-color 0.3s ease;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .cartao-peca:hover {
+        transform: translateY(-5px);
+        border-color: var(--cor-destaque, #8a0303);
+        box-shadow: 0 5px 15px rgba(138, 3, 3, 0.2);
+    }
+
+    .imagem-peca {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        border-bottom: 1px solid #333;
+        filter: grayscale(20%);
+        /* Dá um tom mais sombrio às fotos */
+        transition: filter 0.3s ease;
+    }
+
+    .cartao-peca:hover .imagem-peca {
+        filter: grayscale(0%);
+    }
+
+    .info-peca {
+        padding: 1.5rem;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .info-peca h3 {
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+        color: #fff;
+    }
+
+    .info-peca p {
+        font-size: 0.95rem;
+        color: var(--cor-texto, #c0c0c0);
+        margin-bottom: 1.5rem;
+        flex: 1;
+    }
+
+    .btn-detalhes {
+        display: inline-block;
+        text-align: center;
+        padding: 0.6rem 1.2rem;
+        background-color: transparent;
+        color: var(--cor-destaque, #8a0303);
+        border: 1px solid var(--cor-destaque, #8a0303);
+        text-decoration: none;
+        font-family: var(--fonte-titulos, 'Cinzel', serif);
+        text-transform: uppercase;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+    }
+
+    .btn-detalhes:hover {
+        background-color: var(--cor-destaque, #8a0303);
+        color: #fff;
+    }
+
+    .mensagem-vazia {
+        text-align: center;
+        grid-column: 1 / -1;
+        font-style: italic;
+        color: #666;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="cabecalho-galeria">
+    <h2>Minhas Obras</h2>
+    <p>Peças feitas à mão.</p>
+</div>
+{% if categoria_atual %}
+    <div class="indicador-filtro">
+        <p>Filtrando categoria: <strong>{{ categoria_atual }}</strong></p>
+        <a href="/galeria/" class="btn-limpar">Remover Filtro</a>
+    </div>
+{% endif %}
+
+<div class="galeria-grid">
+    {% for peca in pecas %}
+    <article class="cartao-peca">
+
+        {% if peca.image %}
+        <img class="imagem-peca" src="{{ peca.image.url }}" alt="Imagem de {{ peca.name }}">
+        {% else %}
+        <div
+            style="width: 100%; height: 250px; background-color: #222; border-bottom: 1px solid #333; display: flex; align-items: center; justify-content: center; color: #666;">
+            Sem imagem</div>
+        {% endif %}
+
+        <div class="info-peca">
+            <h3>{{ peca.name }}</h3>
+            <p>{{ peca.description }}...</p>
+
+            <a href="/produto/{{ peca.id }}" class="btn-detalhes">Ver Relíquia</a>
+        </div>
+    </article>
+    {% empty %}
+    <div class="mensagem-vazia">
+        <p>A cripta está vazia no momento. Nenhuma obra disponível.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

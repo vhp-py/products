@@ -1,0 +1,223 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Milla Customizações{% endblock %}</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* --- CONTATOS NO HEADER (CANTO INFERIOR ESQUERDO) --- */
+.header-contacts {
+    position: absolute;
+    bottom: 40px; /* Alinhado com a margem do filtro */
+    left: 40px;
+    display: flex;
+    gap: 25px;
+    z-index: 10;
+}
+
+.header-contacts a {
+    color: var(--texto-claro);
+    font-size: 2rem; /* Tamanho imponente mas equilibrado */
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.8));
+    opacity: 0.7;
+}
+
+.header-contacts a:hover {
+    color: var(--detalhe-sangue);
+    transform: translateY(-8px) scale(1.2);
+    filter: drop-shadow(0 0 20px var(--detalhe-sangue));
+    opacity: 1;
+}
+
+/* Responsividade para celular */
+@media (max-width: 768px) {
+    .header-contacts {
+        bottom: 20px;
+        left: 20px;
+        gap: 20px;
+    }
+    .header-contacts a { font-size: 1.5rem; }
+}
+        :root {
+            --fundo-preto: #060606;
+            --detalhe-sangue: #8a0303;
+            --texto-claro: #e0e0e0;
+            --header-altura: 550px; 
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: radial-gradient(circle at top center, #1a0202 0%, #060606 70%);
+            background-attachment: fixed;
+            color: var(--texto-claro);
+            font-family: 'Lora', serif;
+            min-height: 100vh;
+        }
+
+        /* --- HEADER MONUMENTAL --- */
+        .main-header {
+            width: 100%;
+            height: var(--header-altura);
+            background: linear-gradient(to bottom, #000 85%, var(--fundo-preto) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 4px solid var(--detalhe-sangue);
+            box-shadow: 0 15px 60px rgba(138, 3, 3, 0.4);
+            position: relative; /* FUNDAMENTAL para posicionar o filtro no canto */
+        }
+        @keyframes fadeInSombrio {
+            0% {
+                opacity: 0;
+                transform: scale(0.95);
+                filter: drop-shadow(0 0 0px rgba(138, 3, 3, 0));
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+                filter: drop-shadow(0 0 35px rgba(138, 3, 3, 0.6));
+            }
+        }
+
+        /* LOGO CENTRALIZADO ABSOLUTO */
+        .logo-img {
+            height: 480px; 
+            width: auto;
+            max-width: 90vw;
+            object-fit: contain;
+
+            animation: fadeInSombrio 2s ease-out forwards;
+            transition: transform 0.5s ease;
+        }
+
+        .logo-link:hover .logo-img {
+            transform: scale(1.02);
+            filter: drop-shadow(0 0 50px rgba(138, 3, 3, 0.8));
+        }
+
+        /* --- FILTRO REPOSICIONADO NO CANTO SUPERIOR --- */
+        .nav-menu {
+            position: absolute;
+            top: 40px;   /* Distância do topo */
+            right: 40px; /* Distância da direita */
+            z-index: 10;
+        }
+
+        .form-filtro select {
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            border: 1px solid var(--detalhe-sangue);
+            padding: 10px 20px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .form-filtro select:hover {
+            border-color: #fff;
+            box-shadow: 0 0 15px rgba(138, 3, 3, 0.5);
+        }
+
+        /* --- CONTEÚDO E FOOTER --- */
+        .main-content { padding: 2rem 0; }
+        .main-footer {
+            padding: 4rem 0;
+            text-align: center;
+            border-top: 1px solid #111;
+            color: #333;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 4px;
+        }
+
+        /* BOTÃO FLUTUANTE SOBRE */
+        .btn-sobre-flutuante {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid var(--detalhe-sangue);
+            color: #fff;
+            padding: 15px 25px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            backdrop-filter: blur(10px);
+            transition: 0.4s ease;
+            border-radius: 4px;
+        }
+
+        .btn-sobre-flutuante:hover {
+            background: var(--detalhe-sangue);
+            transform: scale(1.1) translateY(-5px);
+        }
+
+        @media (max-width: 768px) {
+            :root { --header-altura: 350px; }
+            .logo-img { height: 280px; }
+            .nav-menu { top: 20px; right: 20px; }
+            .form-filtro select { padding: 8px 12px; font-size: 0.7rem; }
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-contacts">
+        <a href="https://wa.me/19993033977" target="_blank" title="WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+        <a href="https://instagram.com/millacustomizacoes" target="_blank" title="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+        </div>
+        <nav class="nav-menu">
+            <form action="/galeria/" method="GET" class="form-filtro">
+                <select name="categoria" onchange="this.form.submit()">
+                    <option value="">Filtrar</option>
+                    {% for cat in categorias_dinamicas %}
+                        <option value="{{ cat.id }}" {% if request.GET.categoria == cat.id|stringformat:"i" %}selected{% endif %}>
+                            {{ cat.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </form>
+        </nav>
+
+        <a href="/" class="logo-link">
+            <img src="{% static 'img/logo.png' %}" alt="Milla Customizações" class="logo-img">
+        </a>
+    </header>
+
+    <main class="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="main-footer">
+        <p>Milla Customizações &copy; 2026</p>
+    </footer>
+
+    <a href="/sobre/" class="btn-sobre-flutuante">
+        <i class="fa-solid fa-scroll"></i> Sobre
+    </a>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

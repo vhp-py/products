@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Sobre a Milla{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* --- BOTÃO FLUTUANTE SOBRE --- */
+.btn-sobre-flutuante {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid var(--detalhe-sangue);
+    color: #fff;
+    padding: 12px 25px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-decoration: none;
+    backdrop-filter: blur(10px);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 0 15px rgba(138, 3, 3, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-sobre-flutuante:hover {
+    background: var(--detalhe-sangue);
+    box-shadow: 0 0 30px rgba(138, 3, 3, 0.6);
+    transform: scale(1.1) translateY(-5px);
+    color: #fff;
+}
+
+.btn-sobre-flutuante i {
+    font-size: 1.1rem;
+}
+
+/* Responsividade: move o botão para o centro em telas muito pequenas */
+@media (max-width: 480px) {
+    .btn-sobre-flutuante {
+        right: 50%;
+        transform: translateX(50%);
+        bottom: 20px;
+        width: 80%;
+        justify-content: center;
+    }
+    .btn-sobre-flutuante:hover {
+        transform: translateX(50%) scale(1.05);
+    }
+}
+    .apresentacao-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 3rem;
+        background-color: var(--fundo-botoes);
+        /* Puxa o cinza escuro do base.html */
+        border: 1px solid #333;
+        border-radius: 4px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    .apresentacao-container h2 {
+        font-family: 'Cinzel', serif;
+        color: var(--detalhe-sangue);
+        /* Puxa o vermelho do base.html */
+        font-size: 2.2rem;
+        margin-bottom: 1.5rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .apresentacao-container p {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: var(--texto-claro);
+        margin-bottom: 1rem;
+    }
+
+    .foto-artesa {
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--detalhe-sangue);
+        margin-bottom: 2rem;
+        filter: grayscale(40%);
+        /* Deixa a foto levemente escura/cinza */
+        transition: filter 0.3s ease;
+    }
+
+    .foto-artesa:hover {
+        filter: grayscale(0%);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="apresentacao-container">
+    <img src="/media/sobre/milla.jpg" alt="Milla" class="foto-artesa">
+
+    <h2>Camila da Silva</h2>
+    <p>Nascida em 31 de Outubro de 1995. Apaixonada por artesanato e Halloween.</p>
+    <p>"Temos a arte para não morrer da verdade." </p>
+    <p>- Nietzsche</p>
+</div>
+{% endblock %}

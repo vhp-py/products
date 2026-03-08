@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+
+{% block title %}{{ produto.product_name }} | Milla Customizações{% endblock %}
+
+{% block extra_css %}
+<style>
+    
+    .detalhe-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        background: rgba(10, 10, 10, 0.8);
+        border: 1px solid #222;
+        border-radius: 8px;
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.9);
+        backdrop-filter: blur(10px);
+        position: relative;
+    }
+
+    /* Borda superior vermelha */
+    .detalhe-container::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 3px;
+        background: var(--detalhe-sangue);
+    }
+
+    /* Área da Imagem */
+    .produto-imagem-box {
+        width: 100%;
+        aspect-ratio: 3/4;
+        background: #050505;
+        border: 1px solid #1a1a1a;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .produto-imagem-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(30%) contrast(120%);
+        transition: transform 0.5s ease;
+    }
+
+    .produto-imagem-box:hover img {
+        transform: scale(1.05);
+        filter: grayscale(0%) contrast(100%);
+    }
+
+    /* Se não tiver imagem, mostra um ícone */
+    .sem-imagem {
+        color: #222;
+        font-size: 5rem;
+    }
+
+    /* Área de Informações */
+    .produto-info {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .produto-categoria {
+        font-family: 'Cinzel', serif;
+        color: var(--detalhe-sangue);
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+
+    .produto-titulo {
+        font-family: 'Cinzel', serif;
+        font-size: 3rem;
+        color: #fff;
+        margin-bottom: 1.5rem;
+        line-height: 1.1;
+        text-shadow: 2px 2px 10px rgba(138, 3, 3, 0.3);
+    }
+
+    .produto-preco {
+        font-size: 2.5rem;
+        color: #e0e0e0;
+        font-weight: bold;
+        margin-bottom: 2rem;
+        font-family: 'Lora', serif;
+        border-bottom: 1px solid #222;
+        padding-bottom: 1rem;
+    }
+
+    .produto-descricao {
+        font-size: 1.1rem;
+        color: #888;
+        line-height: 1.8;
+        margin-bottom: 3rem;
+        font-style: italic;
+    }
+
+    .botoes-acao {
+        display: flex;
+        gap: 1.5rem;
+        flex-wrap: wrap; /* Faz os botões descerem de linha se faltar espaço */
+    }
+    .btn-comprar, 
+    .btn-voltar,
+    .btn-comprar:hover, 
+    .btn-voltar:hover {
+        text-decoration: none !important; /* O !important esmaga qualquer outra regra do navegador */
+    }
+    .btn-comprar {
+        background: var(--detalhe-sangue);
+        color: #fff;
+        padding: 15px 25px; 
+        font-family: 'Cinzel', serif;
+        
+    }
+
+    .btn-comprar:hover {
+        background: transparent;
+        box-shadow: 0 0 20px rgba(138, 3, 3, 0.6);
+    }
+
+    .btn-voltar {
+        background: transparent;
+        color: #666;
+        padding: 15px 30px;
+        font-family: 'Cinzel', serif;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        text-decoration: none;
+        border: 1px solid #333;
+        transition: all 0.3s ease;
+    }
+
+    .btn-voltar:hover {
+        color: #fff;
+        border-color: #fff;
+    }
+
+    /* Responsividade */
+    @media (max-width: 900px) {
+        .detalhe-container { grid-template-columns: 1fr; gap: 2rem; }
+        .produto-titulo { font-size: 2.2rem; }
+        .botoes-acao { flex-direction: column; }
+        .btn-comprar, .btn-voltar { text-align: center; justify-content: center; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="detalhe-container">
+    
+    <div class="produto-imagem-box">
+        {% if produto.image %}
+            <img src="{{ produto.image.url }}" alt="{{ produto.product_name }}">
+        {% else %}
+            <i class="fa-solid fa-image sem-imagem"></i>
+        {% endif %}
+    </div>
+
+    <div class="produto-info">
+        <span class="produto-categoria">{{ produto.category.name }}</span>
+        
+        <h1 class="produto-titulo">{{ produto.product_name }}</h1>
+        
+        <div class="produto-preco">
+            R$ {{ produto.price|floatformat:2 }}
+        </div>
+        
+        <div class="produto-descricao">
+            {{ produto.description }}
+        </div>
+
+        <div class="botoes-acao">
+            <a href="https://wa.me/19993033977?text=Saudações! Gostaria de encomendar a relíquia: {{ produto.product_name }} (R$ {{ produto.value|floatformat:2 }})" target="_blank" class="btn-comprar">
+                <i class="fa-brands fa-whatsapp"></i> WhatsApp
+            </a>
+            
+            <a href="https://instagram.com/millacustomizacoes" target="_blank" class="btn-comprar">
+                <i class="fa-brands fa-instagram"></i> Instagram
+            </a>
+
+            <a href="javascript:history.back()" class="btn-voltar">
+                Home
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
