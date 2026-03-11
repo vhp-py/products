@@ -1,11 +1,12 @@
-Django-Master 🐍
-Django-Master, um projeto Full Stack desenvolvido com o objetivo principal de consolidar fundamentos avançados de Python e o ecossistema do framework Django.
+# Django-Master 🐍
 
-Este repositório serve como um laboratório prático para aplicação de lógica de programação, manipulação de dados e arquitetura web.
+Projeto de aplicação Web Full Stack focado na consolidação de fundamentos avançados de **Python** e no ecossistema do framework **Django**.
 
-🚀 Tecnologias Utilizadas
-Backend: Python 3.12+ e Django Framework.
+O **Django-Master** não é apenas um sistema, mas um laboratório prático para aplicar lógica de programação, manipulação de dados e arquitetura web, priorizando o aprendizado da linguagem Python.
 
-Frontend: HTML5, CSS3 e JavaScript (ES6+).
+## 🚀 Tecnologias Utilizadas
 
-Banco de Dados: SQLite3 (Praticidade em ambiente de desenvolvimento).
+* **Linguagem:** Python 3.14
+* **Framework Web:** Django
+* **Frontend:** HTML5, CSS3 e JavaScript (ES6+)
+* **Banco de Dados:** SQLite3
