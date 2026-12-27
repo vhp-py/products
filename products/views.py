@@ -1,23 +1,15 @@
 from django.views.generic import ListView, TemplateView, DetailView
-from products.models import Product
+from products.models import Product, Section
 
-class ProductsListView(ListView):
-    model = Product
+
+class GalleryView(ListView):
+    queryset = Section.objects.visible().prefetch_related('images__product')
     template_name = 'galeria.html'
-    context_object_name = 'pecas'
+    context_object_name = 'sections'
+    # Called by the template only when there are no sections
+    extra_context = {'has_products': Product.objects.exists}
 
-    def get_queryset(self):
-        queryset = super().get_queryset()
-        categoria_id = self.request.GET.get('categoria')
-        if categoria_id:
-            queryset = queryset.filter(category_id=categoria_id)
-        return queryset
-    
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context['categoria_atual'] = self.request.GET.get('categoria')
-        return context
-    
+
 class AboutView(TemplateView):
     template_name = 'sobre.html'
 
@@ -29,9 +21,18 @@ class HomeView(TemplateView):
         context = super().get_context_data(**kwargs)
         selected_category = self.request.GET.get('categoria', '')
         context['selected_category'] = selected_category
-        return context 
+        context['products'] = Product.objects.order_by('-pk')
+        return context
 
 class ProductDetailView(DetailView):
     model= Product
     template_name = 'produto_detalhe.html'
     context_object_name = 'produto'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['whatsapp_message'] = (
+            'Saudações! Vi esta peça no portfólio e quero algo nesse estilo: '
+            f'{self.object.name}'
+        )
+        return context

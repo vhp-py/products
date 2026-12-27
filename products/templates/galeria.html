@@ -1,49 +1,10 @@
 {% extends "base.html" %}
+{% load static %}
 
-{% block title %}Galeria{% endblock %}
+{% block title %}Portfólio | Milla Customizações{% endblock %}
 
 {% block extra_css %}
 <style>
-    /* Estilos do Indicador de Filtro */
-    .indicador-filtro {
-        text-align: center;
-        margin-bottom: 2.5rem;
-        color: var(--texto-claro, #c0c0c0);
-        font-size: 1.1rem;
-        background-color: var(--fundo-botoes, #111);
-        padding: 15px;
-        border: 1px solid #333;
-        border-radius: 4px;
-    }
-
-    .indicador-filtro strong {
-        color: var(--detalhe-sangue, #8a0303);
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        font-family: 'Cinzel', serif;
-    }
-
-    .btn-limpar {
-        display: inline-block;
-        margin-top: 10px;
-        font-size: 0.85rem;
-        color: #888;
-        text-decoration: none;
-        border: 1px solid #444;
-        padding: 5px 15px;
-        border-radius: 3px;
-        transition: all 0.3s ease;
-        font-family: 'Cinzel', serif;
-        text-transform: uppercase;
-    }
-
-    .btn-limpar:hover {
-        color: #fff;
-        border-color: var(--detalhe-sangue, #8a0303);
-        background-color: rgba(138, 3, 3, 0.2);
-    }
-
-    /* Estilos específicos da Galeria */
     .cabecalho-galeria {
         text-align: center;
         margin-bottom: 3rem;
@@ -51,93 +12,107 @@
 
     .cabecalho-galeria h2 {
         font-size: 2.2rem;
-        color: var(--cor-destaque, #8a0303);
+        color: var(--detalhe-sangue);
         text-transform: uppercase;
         letter-spacing: 2px;
     }
 
-    .galeria-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-        gap: 2rem;
-        padding: 1rem 0;
-    }
-
-    /* Cartão de cada produto/peça */
-    .cartao-peca {
-        background-color: var(--cor-fundo-secundario, #141414);
-        border: 1px solid #333;
-        border-radius: 4px;
-        overflow: hidden;
-        transition: transform 0.3s ease, border-color 0.3s ease;
-        display: flex;
-        flex-direction: column;
-    }
-
-    .cartao-peca:hover {
-        transform: translateY(-5px);
-        border-color: var(--cor-destaque, #8a0303);
-        box-shadow: 0 5px 15px rgba(138, 3, 3, 0.2);
-    }
-
-    .imagem-peca {
-        width: 100%;
-        height: 250px;
-        object-fit: cover;
-        border-bottom: 1px solid #333;
-        filter: grayscale(20%);
-        /* Dá um tom mais sombrio às fotos */
-        transition: filter 0.3s ease;
-    }
-
-    .cartao-peca:hover .imagem-peca {
-        filter: grayscale(0%);
-    }
-
-    .info-peca {
-        padding: 1.5rem;
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-    }
-
-    .info-peca h3 {
-        font-size: 1.3rem;
-        margin-bottom: 0.5rem;
-        color: #fff;
-    }
-
-    .info-peca p {
-        font-size: 0.95rem;
-        color: var(--cor-texto, #c0c0c0);
-        margin-bottom: 1.5rem;
-        flex: 1;
-    }
-
-    .btn-detalhes {
-        display: inline-block;
+    .secao-galeria {
+        max-width: 1000px;
+        margin: 0 auto 5rem;
+        padding: 0 1rem;
         text-align: center;
-        padding: 0.6rem 1.2rem;
-        background-color: transparent;
-        color: var(--cor-destaque, #8a0303);
-        border: 1px solid var(--cor-destaque, #8a0303);
-        text-decoration: none;
-        font-family: var(--fonte-titulos, 'Cinzel', serif);
-        text-transform: uppercase;
-        font-size: 0.9rem;
-        transition: all 0.3s ease;
+        scroll-margin-top: 2rem;
     }
 
-    .btn-detalhes:hover {
-        background-color: var(--cor-destaque, #8a0303);
+    .secao-galeria h3 {
+        font-family: 'Cinzel', serif;
+        font-size: 1.8rem;
         color: #fff;
+        margin-bottom: 0.5rem;
+    }
+
+    .carrossel {
+        margin-top: 1.5rem;
+    }
+
+    .carrossel-trilho {
+        display: flex;
+        align-items: center;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        list-style: none;
+    }
+
+    .carrossel-trilho::-webkit-scrollbar {
+        display: none;
+    }
+
+    .carrossel-trilho:focus-visible,
+    .carrossel-controles button:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+    }
+
+    .carrossel-trilho li {
+        flex: 0 0 100%;
+        min-width: 0;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+    }
+
+    /* Foto inteira, sem corte e com as cores originais */
+    .carrossel-trilho img {
+        display: block;
+        height: auto;
+        margin: 0 auto;
+    }
+
+    .carrossel-trilho figcaption {
+        padding: 1rem 0.5rem 0;
+    }
+
+    .carrossel-trilho figcaption a {
+        color: #fff;
+        text-decoration-color: var(--detalhe-sangue);
+        text-underline-offset: 5px;
+    }
+
+    .carrossel-controles {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+    }
+
+    .carrossel-controles button {
+        width: 48px;
+        height: 48px;
+        background: transparent;
+        color: #fff;
+        border: 1px solid var(--detalhe-sangue);
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+    .carrossel-controles button:hover {
+        background: var(--detalhe-sangue);
+    }
+
+    .carrossel-posicao {
+        min-width: 5rem;
     }
 
     .mensagem-vazia {
         text-align: center;
-        grid-column: 1 / -1;
         font-style: italic;
-        color: #666;
+    }
+
+    .mensagem-vazia a {
+        color: inherit;
     }
 </style>
 {% endblock %}
@@ -145,38 +120,55 @@
 {% block content %}
 <div class="cabecalho-galeria">
     <h2>Minhas Obras</h2>
-    <p>Peças feitas à mão.</p>
+    <p>Trabalhos já feitos à mão, sob encomenda.</p>
 </div>
-{% if categoria_atual %}
-    <div class="indicador-filtro">
-        <p>Filtrando categoria: <strong>{{ categoria_atual }}</strong></p>
-        <a href="/galeria/" class="btn-limpar">Remover Filtro</a>
-    </div>
-{% endif %}
 
-<div class="galeria-grid">
-    {% for peca in pecas %}
-    <article class="cartao-peca">
+{% for section in sections %}
+{% with photos=section.images.all %}
+<section id="{{ section.slug }}" class="secao-galeria">
+    <h3>{{ section.title }}</h3>
+    {% if section.description %}<p>{{ section.description|linebreaksbr }}</p>{% endif %}
 
-        {% if peca.image %}
-        <img class="imagem-peca" src="{{ peca.image.url }}" alt="Imagem de {{ peca.name }}">
-        {% else %}
-        <div
-            style="width: 100%; height: 250px; background-color: #222; border-bottom: 1px solid #333; display: flex; align-items: center; justify-content: center; color: #666;">
-            Sem imagem</div>
-        {% endif %}
+    <div class="carrossel" role="region" aria-roledescription="carrossel" aria-label="Fotos de {{ section.title }}">
+        <ul class="carrossel-trilho"{% if photos|length > 1 %} tabindex="0" aria-label="Use as setas do teclado para trocar de foto"{% endif %}>
+            {% for photo in photos %}
+            <li>
+                <figure>
+                    <img src="{{ photo.image.url }}" alt="{{ photo.alternative_text }}"
+                         width="{{ photo.width }}" height="{{ photo.height }}" loading="lazy"
+                         style="max-width: min(100%, calc(75vh * {{ photo.width }} / {{ photo.height }}))">
+                    {% if photo.caption or photo.product %}
+                    <figcaption>
+                        {% if photo.caption %}<p>{{ photo.caption }}</p>{% endif %}
+                        {% if photo.product %}<a href="{% url 'detalhe_produto' photo.product.pk %}">Ver {{ photo.product.name }}</a>{% endif %}
+                    </figcaption>
+                    {% endif %}
+                </figure>
+            </li>
+            {% endfor %}
+        </ul>
 
-        <div class="info-peca">
-            <h3>{{ peca.name }}</h3>
-            <p>{{ peca.description }}...</p>
-
-            <a href="/produto/{{ peca.id }}" class="btn-detalhes">Ver Relíquia</a>
+        {% if photos|length > 1 %}
+        <div class="carrossel-controles">
+            <button type="button" class="carrossel-anterior" aria-label="Foto anterior"><i class="fa-solid fa-chevron-left"></i></button>
+            <p class="carrossel-posicao" aria-live="polite">1 de {{ photos|length }}</p>
+            <button type="button" class="carrossel-proxima" aria-label="Próxima foto"><i class="fa-solid fa-chevron-right"></i></button>
         </div>
-    </article>
-    {% empty %}
-    <div class="mensagem-vazia">
-        <p>A cripta está vazia no momento. Nenhuma obra disponível.</p>
+        {% endif %}
     </div>
-    {% endfor %}
+</section>
+{% endwith %}
+{% empty %}
+<div class="mensagem-vazia">
+    {% if has_products %}
+    <p>As seções da galeria estão a caminho. Enquanto isso, <a href="{% url 'home' %}#titulo-pecas">veja as peças já feitas</a>.</p>
+    {% else %}
+    <p>A cripta está vazia no momento. Novos trabalhos em breve.</p>
+    {% endif %}
 </div>
+{% endfor %}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/carousel.js' %}" defer></script>
 {% endblock %}

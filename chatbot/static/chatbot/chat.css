@@ -1,0 +1,142 @@
+.chat [hidden] {
+    display: none;
+}
+
+/* Canto esquerdo: o botão "Sobre" fica no direito */
+.chat-bolinha {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    z-index: 9999;
+    width: 56px;
+    height: 56px;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    background: var(--detalhe-sangue);
+    color: #fff;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+.chat-painel {
+    position: fixed;
+    bottom: 100px;
+    left: 30px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    width: min(360px, calc(100vw - 40px));
+    height: min(480px, calc(100vh - 120px));
+    height: min(480px, calc(100dvh - 120px));
+    background: #0d0d0d;
+    border: 1px solid var(--detalhe-sangue);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+}
+
+.chat-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0.5rem 0.5rem 1rem;
+    background: var(--detalhe-sangue);
+    color: #fff;
+}
+
+.chat-topo h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+}
+
+.chat-fechar {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.chat-mensagens {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1rem;
+    overflow-y: auto;
+}
+
+.chat-mensagem {
+    max-width: 85%;
+    padding: 0.6rem 0.9rem;
+    background: #222;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.chat-mensagem a {
+    display: block;
+    margin-top: 0.5rem;
+    color: #fff;
+    font-weight: 700;
+}
+
+.chat-visitante {
+    align-self: flex-end;
+    background: #4a0808;
+}
+
+.chat-respondendo {
+    font-style: italic;
+}
+
+.chat-formulario {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.75rem 0.75rem 0;
+}
+
+.chat-formulario input,
+.chat-formulario button {
+    min-height: 44px;
+    padding: 0 0.75rem;
+    border: 1px solid #777;
+    background: #000;
+    color: #fff;
+    font: inherit;
+}
+
+.chat-formulario input {
+    flex: 1;
+    min-width: 0;
+}
+
+.chat-formulario button {
+    border-color: var(--detalhe-sangue);
+    background: var(--detalhe-sangue);
+    cursor: pointer;
+}
+
+.chat-formulario button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.chat-aviso {
+    padding: 0.5rem 0.75rem 0.75rem;
+    color: #aaa;
+    font-size: 0.8rem;
+}
+
+.chat :focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+    .chat-bolinha,
+    .chat-painel {
+        left: 20px;
+    }
+}

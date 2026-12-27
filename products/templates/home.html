@@ -1,9 +1,29 @@
 {% extends "base.html" %}
 
-{% block title %}Início | Milla Customizações{% endblock %}
+{% block title %}Inicio | Milla Customizações{% endblock %}
 
 {% block extra_css %}
 <style>
+    .apresentacao {
+        max-width: 750px;
+        margin: 0 auto;
+        padding: 2rem 2rem 4rem;
+        text-align: center;
+    }
+
+    .apresentacao h2 {
+        font-family: 'Cinzel', serif;
+        font-size: 1.8rem;
+        color: #fff;
+        margin-bottom: 1.5rem;
+    }
+
+    .apresentacao p {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        margin-bottom: 2rem;
+    }
+
     .secao-categorias {
         padding: 2rem 2vw 5rem 2vw;
         display: flex;
@@ -144,6 +164,55 @@
         color: #666;
     }
 
+    /* --- Peças cadastradas --- */
+    .pecas {
+        width: 100%;
+        max-width: 1100px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+        gap: 2rem;
+        list-style: none;
+        padding: 0;
+    }
+
+    .peca {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        background: #0a0a0a;
+        border: 1px solid #222;
+        text-decoration: none;
+        transition: border-color 0.3s ease;
+    }
+
+    .peca:hover,
+    .peca:focus-visible {
+        border-color: var(--detalhe-sangue);
+    }
+
+    /* Foto inteira, sem corte */
+    .peca img,
+    .peca-sem-foto {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: contain;
+    }
+
+    .peca-sem-foto {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #999;
+        font-style: italic;
+    }
+
+    .peca strong {
+        padding: 1rem;
+        font-family: 'Cinzel', serif;
+        color: #fff;
+        text-align: center;
+    }
+
     /* --- HERO SECTION (Abaixo) --- */
     .hero-section {
         padding: 4rem 2rem;
@@ -154,41 +223,63 @@
 
     .hero-section h2 {
         font-family: 'Cinzel', serif;
-        font-size: 1.8rem;
+        font-size: min(1.8rem, 6vw);
         color: #333;
-        letter-spacing: 8px;
+        letter-spacing: min(8px, 1vw);
         text-transform: uppercase;
     }
 </style>
 {% endblock %}
 
 {% block content %}
-<div class="secao-categorias">
-    <h3>Categorias</h3>
-    
-    <div class="features">
-        {% for cat in categorias_dinamicas %}
-            <div class="feature">
-                <a href="/galeria/?categoria={{ cat.id }}" class="feature-content">
-                    
-                    
-                    {% if cat.name == 'Decoração' %}
-                        <i class="fa-solid fa-skull icone-categoria"></i>
-                    {% elif cat.name == 'Roupas' %}
-                        <i class="fa-solid fa-vest icone-categoria"></i>
-                    {% else %}
-                        <i class="fa-solid fa-khanda icone-categoria"></i>
-                    {% endif %}
+<section class="apresentacao">
+    <h2>Peças feitas sob encomenda</h2>
+    <p>Este é um portfólio de trabalhos já feitos. Cada peça nasceu da ideia de alguém, e a próxima pode ser a sua.</p>
+    <a href="{{ whatsapp_url }}?text={{ 'Saudações! Vi o portfólio e quero uma peça sob encomenda.'|urlencode }}" target="_blank" rel="noopener" class="btn-principal">
+        <i class="fa-brands fa-whatsapp"></i> Quero uma peça assim
+    </a>
+</section>
 
-                    <strong>{{ cat.name }}</strong>
-                    <span>Conferir</span>
+{% if products %}
+<section class="secao-categorias" aria-labelledby="titulo-pecas">
+    <h3 id="titulo-pecas">Peças</h3>
+
+    <ul class="pecas">
+        {% for product in products %}
+            <li>
+                <a href="{% url 'detalhe_produto' product.pk %}" class="peca">
+                    {% if product.has_photo %}
+                        <img src="{{ product.image.url }}" alt="" loading="lazy">
+                    {% else %}
+                        <span class="peca-sem-foto">Foto em breve</span>
+                    {% endif %}
+                    <strong>{{ product.name }}</strong>
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
+
+{% if sections or not products %}
+<div class="secao-categorias">
+    <h3>Trabalhos</h3>
+
+    <div class="features">
+        {% for section in sections %}
+            <div class="feature">
+                <a href="{{ section.get_absolute_url }}" class="feature-content">
+                    <i class="fa-solid fa-khanda icone-categoria"></i>
+                    <strong>{{ section.title }}</strong>
+                    <span>Ver trabalhos</span>
                 </a>
             </div>
         {% empty %}
-            <p style="color: #222; font-style: italic;">O silêncio ecoa nestas prateleiras...</p>
+            <p style="font-style: italic;">O silêncio ecoa por aqui... Novos trabalhos em breve.</p>
         {% endfor %}
     </div>
 </div>
+{% endif %}
 
 <div class="hero-section">
     <h2>Milla Customizações</h2>

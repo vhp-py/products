@@ -1,0 +1,29 @@
+{% load static %}
+<div class="chat" data-url="{% url 'chat' %}" data-whatsapp-url="{{ whatsapp_url }}" hidden>
+    <button type="button" class="chat-bolinha" aria-label="Chat" aria-expanded="false" aria-controls="chat-painel">
+        <i class="fa-solid fa-comment-dots" aria-hidden="true"></i>
+    </button>
+
+    <section id="chat-painel" class="chat-painel" role="dialog" aria-labelledby="chat-titulo" hidden>
+        <header class="chat-topo">
+            <h2 id="chat-titulo">Milla Customizações</h2>
+            <button type="button" class="chat-fechar" aria-label="Fechar chat">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </header>
+
+        <div class="chat-mensagens" role="log" aria-label="Conversa" tabindex="0">
+            <p class="chat-mensagem">Sou 100% Artesanal, mas meu marido lindo é do TI, sou uma assistente pessoal utilizando IA</p>
+            <p class="chat-mensagem">Me conte mais sobre a peça você quer customizar.</p>
+        </div>
+
+        <form class="chat-formulario">
+            {% csrf_token %}
+            <input type="text" name="message" maxlength="500" required autocomplete="off"
+                   aria-label="Sua mensagem" placeholder="Sua mensagem">
+            <button type="submit">Enviar</button>
+        </form>
+        <p class="chat-aviso">Respostas automáticas. Não envie dados pessoais.</p>
+    </section>
+</div>
+<script src="{% static 'chatbot/chat.js' %}" defer></script>

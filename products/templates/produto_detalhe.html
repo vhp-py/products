@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}{{ produto.product_name }} | Milla Customizações{% endblock %}
+{% block title %}{{ produto.name }} | Milla Customizações{% endblock %}
 
 {% block extra_css %}
 <style>
@@ -30,28 +30,19 @@
 
     /* Área da Imagem */
     .produto-imagem-box {
-        width: 100%;
-        aspect-ratio: 3/4;
-        background: #050505;
-        border: 1px solid #1a1a1a;
         display: flex;
         justify-content: center;
         align-items: center;
-        overflow: hidden;
-        position: relative;
+        min-height: 300px;
+        background: #050505;
+        border: 1px solid #1a1a1a;
     }
 
+    /* Foto inteira, sem corte e com as cores originais */
     .produto-imagem-box img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        filter: grayscale(30%) contrast(120%);
-        transition: transform 0.5s ease;
-    }
-
-    .produto-imagem-box:hover img {
-        transform: scale(1.05);
-        filter: grayscale(0%) contrast(100%);
+        display: block;
+        max-width: 100%;
+        max-height: 85vh;
     }
 
     /* Se não tiver imagem, mostra um ícone */
@@ -85,22 +76,17 @@
         text-shadow: 2px 2px 10px rgba(138, 3, 3, 0.3);
     }
 
-    .produto-preco {
-        font-size: 2.5rem;
-        color: #e0e0e0;
-        font-weight: bold;
-        margin-bottom: 2rem;
-        font-family: 'Lora', serif;
-        border-bottom: 1px solid #222;
-        padding-bottom: 1rem;
-    }
-
     .produto-descricao {
         font-size: 1.1rem;
-        color: #888;
+        color: #aaa;
         line-height: 1.8;
-        margin-bottom: 3rem;
+        margin-bottom: 1.5rem;
         font-style: italic;
+    }
+
+    .aviso-encomenda {
+        line-height: 1.8;
+        margin-bottom: 2.5rem;
     }
 
     .botoes-acao {
@@ -108,28 +94,9 @@
         gap: 1.5rem;
         flex-wrap: wrap; /* Faz os botões descerem de linha se faltar espaço */
     }
-    .btn-comprar, 
-    .btn-voltar,
-    .btn-comprar:hover, 
-    .btn-voltar:hover {
-        text-decoration: none !important; /* O !important esmaga qualquer outra regra do navegador */
-    }
-    .btn-comprar {
-        background: var(--detalhe-sangue);
-        color: #fff;
-        padding: 15px 25px; 
-        font-family: 'Cinzel', serif;
-        
-    }
-
-    .btn-comprar:hover {
+    .btn-secundario {
         background: transparent;
-        box-shadow: 0 0 20px rgba(138, 3, 3, 0.6);
-    }
-
-    .btn-voltar {
-        background: transparent;
-        color: #666;
+        color: #aaa;
         padding: 15px 30px;
         font-family: 'Cinzel', serif;
         text-transform: uppercase;
@@ -139,7 +106,7 @@
         transition: all 0.3s ease;
     }
 
-    .btn-voltar:hover {
+    .btn-secundario:hover {
         color: #fff;
         border-color: #fff;
     }
@@ -149,7 +116,7 @@
         .detalhe-container { grid-template-columns: 1fr; gap: 2rem; }
         .produto-titulo { font-size: 2.2rem; }
         .botoes-acao { flex-direction: column; }
-        .btn-comprar, .btn-voltar { text-align: center; justify-content: center; }
+        .btn-secundario { text-align: center; }
     }
 </style>
 {% endblock %}
@@ -158,8 +125,8 @@
 <div class="detalhe-container">
     
     <div class="produto-imagem-box">
-        {% if produto.image %}
-            <img src="{{ produto.image.url }}" alt="{{ produto.product_name }}">
+        {% if produto.has_photo %}
+            <img src="{{ produto.image.url }}" alt="{{ produto.name }}">
         {% else %}
             <i class="fa-solid fa-image sem-imagem"></i>
         {% endif %}
@@ -168,26 +135,26 @@
     <div class="produto-info">
         <span class="produto-categoria">{{ produto.category.name }}</span>
         
-        <h1 class="produto-titulo">{{ produto.product_name }}</h1>
-        
-        <div class="produto-preco">
-            R$ {{ produto.price|floatformat:2 }}
-        </div>
+        <h1 class="produto-titulo">{{ produto.name }}</h1>
         
         <div class="produto-descricao">
             {{ produto.description }}
         </div>
 
+        <p class="aviso-encomenda">
+            Esta peça foi feita sob encomenda e mostra um trabalho já realizado. Conte sua ideia e criamos algo nesse estilo para você.
+        </p>
+
         <div class="botoes-acao">
-            <a href="https://wa.me/19993033977?text=Saudações! Gostaria de encomendar a relíquia: {{ produto.product_name }} (R$ {{ produto.value|floatformat:2 }})" target="_blank" class="btn-comprar">
-                <i class="fa-brands fa-whatsapp"></i> WhatsApp
+            <a href="{{ whatsapp_url }}?text={{ whatsapp_message|urlencode }}" target="_blank" rel="noopener" class="btn-principal">
+                <i class="fa-brands fa-whatsapp"></i> Quero uma peça assim
             </a>
             
-            <a href="https://instagram.com/millacustomizacoes" target="_blank" class="btn-comprar">
+            <a href="https://instagram.com/millacustomizacoes" target="_blank" rel="noopener" class="btn-secundario">
                 <i class="fa-brands fa-instagram"></i> Instagram
             </a>
 
-            <a href="javascript:history.back()" class="btn-voltar">
+            <a href="javascript:history.back()" class="btn-secundario">
                 Home
             </a>
         </div>

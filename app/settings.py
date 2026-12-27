@@ -1,19 +1,31 @@
+import os
 from pathlib import Path
+
+from django.core.exceptions import ImproperlyConfigured
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+load_dotenv(BASE_DIR / '.env')
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-5kuah+smo!+txw=78(x+$d@k!s*z#-+=skcnprrw$s!esi*t!x'
+SECRET_KEY = os.getenv('DJANGO_SECRET_KEY')
+if not SECRET_KEY:
+    raise ImproperlyConfigured('Defina DJANGO_SECRET_KEY no arquivo .env (veja .env.example).')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.getenv('DJANGO_DEBUG', 'False').strip().lower() == 'true'
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.getenv('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1,192.168.1.105').split(',')
+    if host.strip()
+]
 
 
 # Application definition
@@ -27,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'app',
     'products',
+    'chatbot',
 ]
 
 MIDDLEWARE = [
@@ -51,7 +64,8 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
-                'app.context_processors.categorias_unicas',
+                'app.context_processors.gallery_sections',
+                'app.context_processors.whatsapp',
             ],
         },
     },
@@ -108,3 +122,26 @@ USE_TZ = True
 STATIC_URL = 'static/'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+
+# Contact number with country code (55), digits only
+WHATSAPP_NUMBER = os.getenv('WHATSAPP_NUMBER') or '5519993033977'
+
+
+# Chatbot: without CHATBOT_AI_ENABLED=True no message is sent to OpenRouter
+CHATBOT_AI_ENABLED = os.getenv('CHATBOT_AI_ENABLED', 'False').strip().lower() == 'true'
+CHATBOT_DAILY_LIMIT = int(os.getenv('CHATBOT_DAILY_LIMIT') or 25)
+OPENROUTER_API_KEY = os.getenv('OPENROUTER_API_KEY')
+# In order of preference. Only free models are accepted, so the chat never costs money
+OPENROUTER_MODELS = [
+    model.strip()
+    for model in os.getenv('OPENROUTER_MODEL', '').split(',')
+    if model.strip().endswith(':free')
+]
+
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {'console': {'class': 'logging.StreamHandler'}},
+    'loggers': {'chatbot': {'handlers': ['console'], 'level': 'INFO'}},
+}
